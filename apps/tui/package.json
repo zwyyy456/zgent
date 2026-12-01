@@ -3,5 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "dependencies": { "@zgent/contracts": "workspace:*" }
+  "dependencies": {
+    "@zgent/contracts": "workspace:*",
+    "ink": "^7.1.1",
+    "react": "19.2.7",
+    "string-width": "^9.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
+  },
+  "scripts": {
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --packages=external --splitting --outdir=dist",
+    "test": "node --test test/*.test.ts"
+  }
 }

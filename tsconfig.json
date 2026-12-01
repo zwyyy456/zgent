@@ -12,5 +12,5 @@
     "types": ["node"],
     "noEmit": true
   },
-  "include": ["apps/*/src", "apps/daemon/test", "packages/*/src"]
+  "include": ["apps/*/src", "apps/daemon/test", "apps/tui/test", "packages/*/src"]
 }

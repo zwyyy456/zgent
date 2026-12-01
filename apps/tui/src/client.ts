@@ -5,6 +5,14 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { defaultState, jsonResponse, ownerRequest, ownerSocket } from '../../daemon/src/os/local.ts';
 
+export class StreamError extends Error {
+  status: number;
+  constructor(status: number) {
+    super('事件流不可用 (' + status + ')');
+    this.status = status;
+  }
+}
+
 export class Local {
   state = resolve(process.env.ZGENT_STATE_HOME ?? defaultState());
 
@@ -51,7 +59,7 @@ export class Local {
 
   async stream(path: string, signal: AbortSignal, receive: (value: unknown) => void) {
     const response = await ownerRequest(this.socket, path, undefined, signal);
-    if (response.statusCode !== 200) throw new Error(`事件流不可用 (${response.statusCode})`);
+    if (response.statusCode !== 200) { response.resume(); throw new StreamError(response.statusCode ?? 0); }
     let buffer = '';
     for await (const chunk of response.setEncoding('utf8')) {
       buffer += chunk;

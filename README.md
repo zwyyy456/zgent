@@ -14,6 +14,8 @@ pnpm build
 
 在 Zgent 仓库目录运行 `export PATH="$PWD/bin:$PATH"` 后，可在其他项目目录直接输入 `zgent`。首次运行会探测本机 CLI 和已有的 `~/.codex`，按需启动 Daemon。输入 `/web` 打开浏览器会话，`zgent daemon status` 查看进程，`zgent daemon stop` 请求停止。退出终端界面后，已派发的任务可以继续。
 
+终端里按 `Ctrl+P` 可保留草稿并查看模型，方向键选择，`Esc` 返回。整段粘贴后按回车发送。主控回答时仍可编辑下一问；在输入框按 `Esc` 可停止回答。输入 `/` 可筛选命令，用 `Tab` 补全。无参数的 `/worker`、`/project`、`/sessions` 和 `/base` 提供选择列表。后台任务在输入区上方更新。审批到达后按 `Tab` 进入，用方向键查看内容，`w` 追问，`Esc` 返回草稿。单次粘贴达到 8 行时折叠显示，光标移入后展开。管道输入继续逐行读取命令。
+
 默认状态目录在 macOS 为 `~/Library/Application Support/zgent`，Linux 为 `${XDG_STATE_HOME:-$HOME/.local/state}/zgent`。可以用 `ZGENT_STATE_HOME` 指定其他目录。首次启动不需要写配置。需要覆盖默认值时，在状态目录创建 `config.private.json`，参见 [配置示例](docs/config.example.json)。运行时目录由当前用户拥有，并与状态目录及登记的仓库分开。外部目录的 `0755` 会告警并保留原权限。状态目录和私有配置分别使用 `0700` 和 `0600`。
 
 按档案的可用性提示登录。默认 Codex 使用 `codex login`，AGY 使用 `agy acp --login`，主控启动时通过 `--gemini-dir` 隔离设置。可选的 Claude Agent SDK 使用独立的 Anthropic API key 或 Bedrock、Vertex 身份，通过启动 Daemon 的环境提供。官方 Claude Code 继续使用自己的登录。
